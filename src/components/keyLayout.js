@@ -13,7 +13,7 @@ export const KEY_ROWS = [
         shiftLabel:'QR', shiftAction:'QR',
         width:52 },
       { id:'CALC', label:'CALC', color:'calc',
-        alphaLabel:'SOLVE', alphaAction:'SOLVE',
+        shiftLabel:'SOLVE', shiftAction:'SOLVE',
         width:52 },
     ],
     right: [
@@ -93,14 +93,13 @@ export const KEY_ROWS = [
       alphaLabel:'M',  subLabel:'M', subLabelColor:'pink', width:44 },
   ],
 
-  // ── Row 4: CONST, CONV, RESET, INS, UNDO, OFF ─────────────────────────────
+  // ── Row 4: CONST, CONV, RESET, INS, UNDO ─────────────────────────────────
   [
     { id:'CONST', label:'CONST', color:'gray', action:'CONST', width:48 },
     { id:'CONV',  label:'CONV',  color:'gray', action:'CONV',  width:44 },
     { id:'RESET', label:'RESET', color:'gray', action:'RESET', width:44 },
     { id:'INS',   label:'INS',   color:'gray', action:'INS',   width:50 },
     { id:'UNDO',  label:'UNDO',  color:'gray', action:'UNDO',  width:44, labelColor:'#e05090' },
-    { id:'OFF',   label:'OFF',   color:'gray', action:'OFF',   width:44 },
   ],
 
   // ── Row 5: 7, 8, 9, DEL(blue), AC(blue) ──────────────────────────────────
