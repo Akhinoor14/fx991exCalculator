@@ -501,9 +501,11 @@ export default function Calculator() {
 
     // ── Global ──────────────────────────────────────────────────────────────
     if (action==='ON')     { dispatch({type:'CLR'}); dispatch({type:'SET',key:'mode',val:'CALC'}); dispatch({type:'SET',key:'showMenu',val:false}); return }
+    if (action==='OFF')    { dispatch({type:'CLR'}); dispatch({type:'SET',key:'showMenu',val:false}); return }
     if (action==='MENU')   { dispatch({type:'SET',key:'showMenu',val:true}); return }
     if (action==='SETUP')  { dispatch({type:'SET',key:'showSetup',val:true}); return }
     if (action==='CONVPLUS') { dispatch({type:'SET',key:'showConv',val:true}); return }
+    if (action==='CONV')   { dispatch({type:'SET',key:'showConv',val:true}); return }
     if (action==='CONST')  { dispatch({type:'SET',key:'showConst',val:true}); return }
     if (action==='HISTORY'){ setShowHistory(true); return }
     if (action==='OPTN')   { dispatch({type:'SET',key:'showMenu',val:true}); return }
@@ -530,6 +532,8 @@ export default function Calculator() {
     if (action==='CLR')    { dispatch({type:'CLR'}); return }
     if (action==='CLRALL') { dispatch({type:'CLR_ALL'}); return }
     if (action==='INS')    { /* insert mode future */ return }
+    if (action==='UNDO')   { dispatch({type:'DEL'}); return }
+    if (action==='RESET')  { dispatch({type:'CLR_ALL'}); return }
 
     // ── Digits & operators ──────────────────────────────────────────────────
     if (/^\d$/.test(action)) { app(action); return }
@@ -552,7 +556,7 @@ export default function Calculator() {
 
     // ── CALC / SOLVE ─────────────────────────────────────────────────────────
     if (action==='CALC' || action==='SOLVE') {
-      if (shift || action==='SOLVE') dispatch({type:'SET',key:'showSolve',val:true})
+      if (action==='SOLVE') dispatch({type:'SET',key:'showSolve',val:true})
       else doEval()
       return
     }
@@ -599,8 +603,11 @@ export default function Calculator() {
     if (action==='ABS' || (shift && keyDef?.shiftLabel==='Abs')) { app('abs('); return }
 
     // ── Fraction (a b/c key) ──────────────────────────────────────────────────
-    if (action==='FRAC')     { app('('); return }
-    if (action==='IMPROPER') { app('('); return }
+    if (action==='FRAC')     { app('frac('); return }
+    if (action==='IMPROPER') {
+      if (st.fracVal) dispatch({type:'FRAC_TOGGLE'})
+      return
+    }
 
     // ── S⇔D ─────────────────────────────────────────────────────────────────
     if (action==='SD') {
@@ -635,7 +642,7 @@ export default function Calculator() {
     if (action==='RECALL') { dispatch({type:'SET',key:'showRcl',val:true}); return }
 
     // ── Calculus dialogs ──────────────────────────────────────────────────────
-    if (action==='INT'||action==='INTEGRAL') { dispatch({type:'SET',key:'showIntegral',val:true}); return }
+    if (action==='INTEGRAL') { dispatch({type:'SET',key:'showIntegral',val:true}); return }
     if (action==='XVAR') { app('x'); return }
     if (action==='PERCENT') { app('%'); return }
     if (action==='DERIV')  { dispatch({type:'SET',key:'showDeriv',val:true}); return }
@@ -709,6 +716,21 @@ export default function Calculator() {
   const modeScreen    = renderModeScreen()
   const showFracResult = st.fracMode && st.fracVal
 
+  const formatDisplayExpr = (expr) => {
+    if (!expr) return '0'
+    let s = expr
+    s = s.replace(/sqrt\(/g, '√(')
+    s = s.replace(/cbrt\(/g, '∛(')
+    s = s.replace(/frac\(([^,]+),([^\)]+)\)/g, (_, n, d) => `${n.trim()}⁄${d.trim()}`)
+    s = s.replace(/\^(-?\d+)/g, (_, n) => {
+      const map = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻' }
+      return String(n).split('').map(ch => map[ch] || ch).join('')
+    })
+    return s
+  }
+
+  const displayInput = formatDisplayExpr(st.input || '0')
+
   return (
     <>
       <div className="calculator">
@@ -743,8 +765,8 @@ export default function Calculator() {
                   </div>
                 </div>
 
-                <div className={`lcd-expr lcd-cursor${st.input.length>22?' small':''}`}>
-                  {st.input || '0'}
+                <div className={`lcd-expr lcd-cursor${(st.input || '').length>22?' small':''}`}>
+                  {displayInput}
                 </div>
 
                 {(st.result || st.error) && (

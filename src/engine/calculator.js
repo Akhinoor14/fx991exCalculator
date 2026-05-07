@@ -164,6 +164,9 @@ function preprocess(expr) {
   // logₐ notation (fallback)
   e = e.replace(/log_(\w+)\(/, 'logb(')
 
+  // Fraction template: frac(a,b) -> (a)/(b)
+  e = e.replace(/frac\(([^,]+),([^\)]+)\)/g, '($1)/($2)')
+
   // mod keyword
   e = e.replace(/\bmod\b/g, '%')
 

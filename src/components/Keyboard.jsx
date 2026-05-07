@@ -4,10 +4,9 @@ import { KEY_ROWS } from './keyLayout.js'
 
 // Navigation cross cluster — matches real fx-991EX
 function NavCluster({ onPress, isShift }) {
-  const btn = (label, action, style = {}) => (
+  const btn = (label, action, className) => (
     <button
-      className="nav-btn"
-      style={style}
+      className={`nav-btn ${className}`}
       onMouseDown={e => { e.preventDefault(); onPress(action, { id: action }) }}
       onTouchStart={e => { e.preventDefault(); onPress(action, { id: action }) }}
       onContextMenu={e => e.preventDefault()}
@@ -18,33 +17,17 @@ function NavCluster({ onPress, isShift }) {
 
   return (
     <div className="nav-cluster">
-      {/* Row 1 */}
-      <div className="nav-cell" />
-      <div className="nav-cell">
-        {btn('▲', 'UP')}
-      </div>
-      <div className="nav-cell" />
-      {/* Row 2 */}
-      <div className="nav-cell">
-        {btn('◄', 'LEFT')}
-      </div>
-      <div className="nav-cell" style={{ display:'flex', alignItems:'center', justifyContent:'center' }}>
-        <button
-          className="nav-center"
-          onMouseDown={e => { e.preventDefault(); onPress(isShift ? 'SETUP' : 'MENU', { id:'MENU' }) }}
-          onTouchStart={e => { e.preventDefault(); onPress(isShift ? 'SETUP' : 'MENU', { id:'MENU' }) }}
-          onContextMenu={e => e.preventDefault()}
-        />
-      </div>
-      <div className="nav-cell">
-        {btn('►', 'RIGHT')}
-      </div>
-      {/* Row 3 */}
-      <div className="nav-cell" />
-      <div className="nav-cell">
-        {btn('▼', 'DOWN')}
-      </div>
-      <div className="nav-cell" />
+      <div className="nav-ring" />
+      {btn('▲', 'UP', 'nav-btn-up')}
+      {btn('◄', 'LEFT', 'nav-btn-left')}
+      <button
+        className="nav-center"
+        onMouseDown={e => { e.preventDefault(); onPress(isShift ? 'SETUP' : 'MENU', { id:'MENU' }) }}
+        onTouchStart={e => { e.preventDefault(); onPress(isShift ? 'SETUP' : 'MENU', { id:'MENU' }) }}
+        onContextMenu={e => e.preventDefault()}
+      />
+      {btn('►', 'RIGHT', 'nav-btn-right')}
+      {btn('▼', 'DOWN', 'nav-btn-down')}
     </div>
   )
 }
@@ -60,19 +43,19 @@ export default function Keyboard({ isShift, isAlpha, angleMode, onAngleMode, onP
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center',
                     padding:'0 2px', marginBottom:'4px' }}>
         {/* SHIFT */}
-        <Key def={{ id:'SHIFT', label:'SHIFT', color:'shift', action:'SHIFT', width:30, height:26, shape:'round' }}
+        <Key def={{ id:'SHIFT', label:'SHIFT', color:'silver', action:'SHIFT', width:30, height:26, shape:'round', labelColor:'#d4aa00' }}
           isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         {/* ALPHA */}
-        <Key def={{ id:'ALPHA', label:'ALPHA', color:'alpha', action:'ALPHA', width:30, height:26, shape:'round' }}
+        <Key def={{ id:'ALPHA', label:'ALPHA', color:'silver', action:'ALPHA', width:30, height:26, shape:'round', labelColor:'#e05090' }}
           isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         {/* MENU + SETUP + ON group */}
         <div style={{ display:'flex', gap:'3px' }}>
-          <Key def={{ id:'MENU',  label:'MENU',  color:'gray', action:'MENU',
-                      shiftLabel:'SETUP', shiftAction:'SETUP', width:30, height:26, shape:'round' }}
+          <Key def={{ id:'MENU',  label:'MENU',  color:'silver', action:'MENU',
+                      shiftLabel:'SETUP', shiftAction:'SETUP', width:30, height:26, shape:'round', labelColor:'#f4f4f4' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
-          <Key def={{ id:'SETUP', label:'SETUP', color:'gray', action:'SETUP', width:30, height:26, shape:'round' }}
+          <Key def={{ id:'SETUP', label:'SETUP', color:'silver', action:'SETUP', width:30, height:26, shape:'round', labelColor:'#d4aa00' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
-          <Key def={{ id:'ON',    label:'ON',    color:'on',   action:'ON',   width:28, height:26, shape:'round' }}
+          <Key def={{ id:'ON',    label:'ON',    color:'silver', action:'ON',   width:28, height:26, shape:'round', labelColor:'#f4f4f4' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         </div>
       </div>
@@ -91,7 +74,7 @@ export default function Keyboard({ isShift, isAlpha, angleMode, onAngleMode, onP
         <NavCluster onPress={onPress} isShift={isShift} />
 
         {/* Right: ∫° + x */}
-        <div style={{ display:'flex', flexDirection:'column', gap:'3px' }}>
+        <div style={{ display:'flex', flexDirection:'column', gap:'2px' }}>
           {optnRow.right.map(def => (
             <Key key={def.id} def={def} isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
           ))}

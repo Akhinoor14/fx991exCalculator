@@ -20,7 +20,7 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
   }, [def, isShift, isAlpha, onPress])
 
   const {
-    label, subLabel,
+    label, subLabel, subLabelColor, labelColor,
     shiftLabel, alphaLabel,
     color = 'gray',
     width = 44,
@@ -53,6 +53,8 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
 
   const shapeClass = shape ? `key-shape-${shape}` : ''
 
+  const subColorClass = subLabelColor ? `lbl-sub-${subLabelColor}` : ''
+
   return (
     <div
       className={wrapClass}
@@ -75,17 +77,20 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
         )}
       </div>
 
+      {subLabel && (
+        <div className={`key-labels-mid ${subColorClass}`}>
+          <span className="lbl-sub">{subLabel}</span>
+        </div>
+      )}
+
       {/* Key face */}
       <div
         className={`key-body ${colorClass} ${shapeClass}`}
         style={{ height: `${height}px`, width: `${width - 2}px` }}
       >
-        <span className="key-main" style={{ fontSize: mainSize }}>
+        <span className="key-main" style={{ fontSize: mainSize, color: labelColor || undefined }}>
           {label}
         </span>
-        {subLabel && (
-          <span className="key-sub">{subLabel}</span>
-        )}
       </div>
     </div>
   )
