@@ -24,10 +24,15 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
     shiftLabel, alphaLabel,
     color = 'gray',
     width = 44,
+    height = 30,
+    shape = '',
   } = def
 
   const shiftLit = isShift && !!shiftLabel
   const alphaLit = isAlpha && !!alphaLabel
+  const hasShift = !!shiftLabel
+  const hasAlpha = !!alphaLabel
+  const soloLabel = (hasShift && !hasAlpha) || (hasAlpha && !hasShift)
 
   const colorClass = `kc-${color}`
   const wrapClass  = [
@@ -38,10 +43,15 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
   ].filter(Boolean).join(' ')
 
   // Font size for main label based on label length
-  const mainSize = label.length > 4 ? '8px'
+  const baseSize = label.length > 4 ? '8px'
                  : label.length > 3 ? '9px'
                  : label.length > 2 ? '10px'
                  : '11px'
+  const mainSize = shape === 'round'
+    ? (label.length > 3 ? '7px' : '8px')
+    : baseSize
+
+  const shapeClass = shape ? `key-shape-${shape}` : ''
 
   return (
     <div
@@ -52,19 +62,23 @@ export default function Key({ def, isShift, isAlpha, onPress }) {
       onContextMenu={e => e.preventDefault()}
     >
       {/* Labels above key */}
-      <div className="key-labels-top">
-        <span className={`lbl-shift${shiftLit ? ' lit' : ''}`}>
-          {shiftLabel || ''}
-        </span>
-        <span className={`lbl-alpha${alphaLit ? ' lit' : ''}`}>
-          {alphaLabel || ''}
-        </span>
+      <div className={`key-labels-top${soloLabel ? ' solo' : ''}`}>
+        {hasShift && (
+          <span className={`lbl-shift${shiftLit ? ' lit' : ''}${soloLabel ? ' solo' : ''}`}>
+            {shiftLabel}
+          </span>
+        )}
+        {hasAlpha && (
+          <span className={`lbl-alpha${alphaLit ? ' lit' : ''}${soloLabel ? ' solo' : ''}`}>
+            {alphaLabel}
+          </span>
+        )}
       </div>
 
       {/* Key face */}
       <div
-        className={`key-body ${colorClass}`}
-        style={{ height: '28px', width: `${width - 2}px` }}
+        className={`key-body ${colorClass} ${shapeClass}`}
+        style={{ height: `${height}px`, width: `${width - 2}px` }}
       >
         <span className="key-main" style={{ fontSize: mainSize }}>
           {label}

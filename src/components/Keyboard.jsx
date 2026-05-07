@@ -60,19 +60,19 @@ export default function Keyboard({ isShift, isAlpha, angleMode, onAngleMode, onP
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center',
                     padding:'0 2px', marginBottom:'4px' }}>
         {/* SHIFT */}
-        <Key def={{ id:'SHIFT', label:'SHIFT', color:'shift', action:'SHIFT', width:46 }}
+        <Key def={{ id:'SHIFT', label:'SHIFT', color:'shift', action:'SHIFT', width:30, height:26, shape:'round' }}
           isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         {/* ALPHA */}
-        <Key def={{ id:'ALPHA', label:'ALPHA', color:'alpha', action:'ALPHA', width:46 }}
+        <Key def={{ id:'ALPHA', label:'ALPHA', color:'alpha', action:'ALPHA', width:30, height:26, shape:'round' }}
           isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         {/* MENU + SETUP + ON group */}
         <div style={{ display:'flex', gap:'3px' }}>
           <Key def={{ id:'MENU',  label:'MENU',  color:'gray', action:'MENU',
-                      shiftLabel:'SETUP', shiftAction:'SETUP', width:40 }}
+                      shiftLabel:'SETUP', shiftAction:'SETUP', width:30, height:26, shape:'round' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
-          <Key def={{ id:'SETUP', label:'SETUP', color:'gray', action:'SETUP', width:40 }}
+          <Key def={{ id:'SETUP', label:'SETUP', color:'gray', action:'SETUP', width:30, height:26, shape:'round' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
-          <Key def={{ id:'ON',    label:'ON',    color:'on',   action:'ON',   width:38 }}
+          <Key def={{ id:'ON',    label:'ON',    color:'on',   action:'ON',   width:28, height:26, shape:'round' }}
             isShift={isShift} isAlpha={isAlpha} onPress={onPress} />
         </div>
       </div>

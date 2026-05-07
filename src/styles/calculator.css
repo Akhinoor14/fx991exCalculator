@@ -271,7 +271,7 @@
   gap: 4px;
   justify-content: center;
   align-items: flex-end;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 /* ── Individual key ──────────────────────────────────── */
@@ -290,30 +290,41 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  min-height: 11px;
-  padding: 0 1px;
-  margin-bottom: 1px;
+  min-height: 12px;
+  padding: 0 2px;
+  margin-bottom: 2px;
+}
+.key-labels-top.solo {
+  justify-content: center;
 }
 
 .lbl-shift {
   font-family: var(--font-key);
-  font-size: 7px;
+  font-size: 7.5px;
   font-weight: 700;
   color: #d4aa00;
   line-height: 1;
-  opacity: 0.7;
+  opacity: 0.8;
   transition: opacity 0.1s;
+}
+.lbl-shift.solo {
+  text-align: center;
+  width: 100%;
 }
 .lbl-shift.lit { opacity: 1; color: #ffcc00; }
 
 .lbl-alpha {
   font-family: var(--font-key);
-  font-size: 7px;
+  font-size: 7.5px;
   font-weight: 700;
   color: #e05090;
   line-height: 1;
-  opacity: 0.7;
+  opacity: 0.8;
   transition: opacity 0.1s;
+}
+.lbl-alpha.solo {
+  text-align: center;
+  width: 100%;
 }
 .lbl-alpha.lit { opacity: 1; color: #ff60a0; }
 
@@ -335,6 +346,22 @@
     0 -1px 0 rgba(0,0,0,0.3) inset;
 }
 
+/* Round metal keys (SHIFT/ALPHA/MENU/SETUP/ON) */
+.key-body.key-shape-round {
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #f2f2f2 0%, #cfcfcf 22%, #8a8a8a 55%, #4a4a4a 100%);
+  border: 1px solid #2a2a2a;
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.7),
+    inset 0 1px 2px rgba(255,255,255,0.6),
+    inset 0 -2px 4px rgba(0,0,0,0.6);
+}
+.key-body.key-shape-round .key-main {
+  color: #0b0b0b;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
 /* Press animation */
 .key-wrap:active .key-body,
 .key-wrap.pressed .key-body {
@@ -348,17 +375,18 @@
   font-family: var(--font-key);
   font-weight: 600;
   text-align: center;
-  line-height: 1;
+  line-height: 1.1;
+  white-space: nowrap;
   pointer-events: none;
 }
 
 /* Sub-label below main */
 .key-sub {
   font-family: var(--font-key);
-  font-size: 6px;
+  font-size: 6.5px;
   text-align: center;
-  margin-top: 1px;
-  opacity: 0.55;
+  margin-top: 2px;
+  opacity: 0.65;
   line-height: 1;
   pointer-events: none;
 }
@@ -498,7 +526,6 @@
   transition: transform 0.07s;
 }
 .nav-center:active { transform: scale(0.9); }
-.nav-empty { /* empty grid cells */ }
 
 /* ── OPTN / CALC row ─────────────────────────────────── */
 .optn-row {
